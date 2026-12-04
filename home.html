@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mail Services</title>
+  <script src="https://res.cdn.office.net/teams-js/2.34.0/js/MicrosoftTeams.min.js"></script>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; margin: 0; padding: 32px; color: #242424; background: #fafafa; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    header img { width: 56px; height: 56px; }
+    h1 { font-size: 22px; font-weight: 600; margin: 0; }
+    p.sub { margin: 4px 0 0; color: #616161; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; max-width: 900px; }
+    .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+    .card:hover, .card:focus { border-color: #0078d4; box-shadow: 0 2px 8px rgba(0,0,0,.08); outline: none; }
+    .card h2 { font-size: 16px; margin: 0 0 6px; }
+    .card span { font-size: 13px; color: #616161; }
+    .hint { margin-top: 24px; font-size: 12px; color: #8a8a8a; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1f1f1f; color: #fff; } .card { background: #292929; border-color: #3d3d3d; } p.sub, .card span { color: #c8c8c8; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="" />
+    <div>
+      <h1>Mail Services</h1>
+      <p class="sub">Signature management and myIT mail services</p>
+    </div>
+  </header>
+  <div class="grid">
+    <button class="card" data-url="https://scms.siemens.cloud/home">
+      <h2>Signature Management (SCMS)</h2>
+      <span>Generate your Siemens corporate mail signatures. Opens in a new window.</span>
+    </button>
+    <button class="card" data-url="https://myit.siemens.com/myitportal?id=emp_taxonomy_topic&topic_id=25ec60981b0dce904416bb798b4bcb5d">
+      <h2>New mail service request</h2>
+      <span>Order new mail services in myIT. Opens in a new window.</span>
+    </button>
+    <button class="card" data-url="https://myit.siemens.com/myitportal?id=services&category=services%20%26%20products">
+      <h2>My mail services</h2>
+      <span>Change options of or cancel existing mail services in myIT. Opens in a new window.</span>
+    </button>
+  </div>
+  <p class="hint">Tip: the myIT pages are also available as tabs at the top of this app.</p>
+  <script>
+    var teamsReady = false;
+    if (window.microsoftTeams) {
+      microsoftTeams.app.initialize().then(function () { teamsReady = true; microsoftTeams.app.notifySuccess(); }).catch(function () {});
+    }
+    function openExternal(url) {
+      if (teamsReady) {
+        microsoftTeams.app.openLink(url).catch(function () { window.open(url, "_blank", "noopener"); });
+      } else {
+        window.open(url, "_blank", "noopener");
+      }
+    }
+    document.querySelectorAll(".card").forEach(function (el) {
+      el.addEventListener("click", function () { openExternal(el.getAttribute("data-url")); });
+    });
+  </script>
+</body>
+</html>
