@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Opening...</title>
+  <script type="text/javascript" src="links.js"></script>
+</head>
+<body style="font-family:Segoe UI,sans-serif;font-size:13px;padding:20px;color:#555">
+  <p id="msg">Opening, please wait...</p>
+  <script>
+    var link = MAIL_LINKS[new URLSearchParams(location.search).get("target")];
+    if (link) { location.replace(link.url); } else { document.getElementById("msg").textContent = "Unknown link."; }
+  </script>
+</body>
+</html>
